@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>How to Export a 300 DPI CMYK PDF with Bleed &amp; Crop Marks from Figma (Free)</title>
+    <meta
+      name="description"
+      content="Step-by-step guide to exporting press-ready 300 DPI DeviceCMYK PDFs with 3mm bleed, TrimBox, BleedBox, and vector crop marks directly from Figma without Adobe Illustrator."
+    />
+    <link rel="canonical" href="https://zahidesadcam.github.io/pressready-pdf/guides/export-cmyk-pdf-from-figma.html" />
+    <link rel="icon" type="image/png" href="../assets/icon-128x128.png" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../assets/icon-128x128.png" alt="PressReady PDF icon" width="30" height="30" />
+          <span>PressReady PDF</span>
+        </a>
+        <a
+          class="btn btn-primary"
+          href="https://www.figma.com/community/plugin/1708461383567863791"
+          target="_blank"
+          rel="noopener"
+        >
+          Install Free Plugin →
+        </a>
+      </div>
+    </header>
+
+    <main class="container article">
+      <div class="breadcrumb"><a href="../">Home</a> / Guides / Export CMYK PDF from Figma</div>
+      <h1>How to Export a 300 DPI CMYK PDF with Bleed &amp; Crop Marks from Figma</h1>
+      <p>
+        Figma is built for digital screens, which means its native PDF exporter only outputs <strong>RGB</strong> color space and cannot add <strong>3mm bleed</strong>, <strong>TrimBox/BleedBox</strong> coordinates, or <strong>vector crop marks</strong>. Sending an RGB Figma PDF straight to a commercial print shop often causes muddy colors, clipped edges, or outright print rejection.
+      </p>
+
+      <div class="callout">
+        <strong>TL;DR:</strong> You don't need to rebuild your design in Illustrator or pay $12/month for print subscriptions. Use <a href="https://www.figma.com/community/plugin/1708461383567863791" target="_blank" rel="noopener">PressReady PDF</a> (free, 100% local) to create millimeter frames, run a 300 DPI preflight scan, and export true <code>/DeviceCMYK</code> print PDFs directly from Figma.
+      </div>
+
+      <h2>Step 1: Start With Exact Millimeter Dimensions (+ Bleed)</h2>
+      <p>
+        In Figma, 1 pixel equals 1 PDF point (1/72 inch). That means an A4 sheet (<code>210 × 297 mm</code>) is <code>595.28 × 841.89 px</code>. If your printer requires <strong>3 mm bleed</strong> on every side, your full Figma frame should be <code>216 × 303 mm</code> (<code>612.28 × 858.90 px</code>).
+      </p>
+      <ul>
+        <li>Open <strong>PressReady PDF</strong> → <strong>Preflight</strong> tab → <strong>Quick Print Frame Templates</strong>.</li>
+        <li>Pick your paper size (<strong>A4</strong>, <strong>A5</strong>, <strong>US Letter</strong>, <strong>EU/US Business Card</strong>, or <strong>Poster A3</strong>) and bleed (<code>3 mm</code> or <code>0.125 in</code>).</li>
+        <li>Click <strong>+ Create Frame</strong>. PressReady automatically sets exact dimensions and draws trim guides showing your cut boundary.</li>
+      </ul>
+
+      <h2>Step 2: Run Print Preflight Before Exporting</h2>
+      <p>
+        Before generating a CMYK file, click <strong>Scan Now</strong> in the Preflight tab. PressReady checks every visible layer in under 100 ms for:
+      </p>
+      <ul>
+        <li><strong>Low-DPI raster photos (&lt; 300 DPI)</strong> calculated against their real physical print size in millimeters.</li>
+        <li><strong>Text inside the safe margin (&lt; 3 mm from cut line)</strong> that risks getting sliced during guillotine trimming.</li>
+        <li><strong>Tiny text (&lt; 6 pt)</strong> and <strong>hairline strokes (&lt; 0.25 pt)</strong> that can vanish on offset presses.</li>
+      </ul>
+
+      <h2>Step 3: Export True /DeviceCMYK PDF at 300 DPI</h2>
+      <ol>
+        <li>Switch to the <strong>CMYK Print</strong> tab and check the frames you want to include.</li>
+        <li>Choose <strong>300 DPI (Offset Print)</strong> — or <strong>150 DPI</strong> for large-format posters viewed from a distance.</li>
+        <li>Select your <strong>Bleed Box</strong> (<code>3 mm</code> EU standard or <code>0.125 in</code> US standard).</li>
+        <li>Keep <strong>Draw vector crop marks (Registration Black)</strong> and <strong>Keep pure black text K-only</strong> enabled.</li>
+        <li>Click <strong>Export Print-Ready CMYK PDF</strong>.</li>
+      </ol>
+
+      <h2>What Makes the Output Press-Ready?</h2>
+      <ul>
+        <li><strong>True <code>/DeviceCMYK</code> image streams</strong> compressed losslessly with FlateDecode — never fake RGB-in-disguise.</li>
+        <li><strong>K-Only Pure Black Preservation:</strong> Dark neutral black text maps to <code>C=0 M=0 Y=0 K=100%</code> so small type never blurs from 4-plate registration shift.</li>
+        <li><strong>300% Total Ink Coverage Cap:</strong> Prevents over-saturation and paper drying issues on coated stocks (FOGRA39 / SWOP friendly).</li>
+        <li><strong>Real PDF Page Boxes:</strong> Writes exact <code>MediaBox</code>, <code>BleedBox</code>, and <code>TrimBox</code> arrays read by print-shop RIP software.</li>
+        <li><strong>100% Local &amp; Private:</strong> Zero client designs are uploaded to external servers.</li>
+      </ul>
+
+      <div class="cta-banner">
+        <h2>Export Your First CMYK PDF from Figma in 30 Seconds</h2>
+        <p>Free Beta · 100% Local · No account or credit card required.</p>
+        <a
+          class="btn btn-primary btn-lg"
+          href="https://www.figma.com/community/plugin/1708461383567863791"
+          target="_blank"
+          rel="noopener"
+        >
+          Install PressReady PDF Free →
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 PressReady PDF</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="./compress-figma-pdf-free.html">Compress Figma PDF</a>
+          <a href="./figma-print-preflight-checklist.html">Print Preflight Checklist</a>
+          <a href="../privacy.html">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

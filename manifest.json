@@ -1,0 +1,13 @@
+{
+  "name": "PressReady PDF — Compress & CMYK Print",
+  "id": "1708461383567863791",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "PressReady PDF processes all frames, PDF compression, CMYK conversion, bleed, and crop marks 100% locally inside Figma. Zero design data is sent to external servers."
+  }
+}

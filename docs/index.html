@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>PressReady PDF — Free Figma Plugin to Compress PDFs &amp; Export 300 DPI CMYK Print</title>
+    <meta
+      name="description"
+      content="Free 100% local Figma plugin to compress multi-page PDFs by up to 90%, export true 300 DPI DeviceCMYK print PDFs with bleed and vector crop marks, and run instant Print Preflight checks."
+    />
+    <link rel="canonical" href="https://zahidesadcam.github.io/pressready-pdf/" />
+    <link rel="icon" type="image/png" href="./assets/icon-128x128.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PressReady PDF — Compress PDFs &amp; 300 DPI CMYK Print for Figma" />
+    <meta
+      property="og:description"
+      content="Shrink bloated Figma PDFs and export press-ready 300 DPI /DeviceCMYK PDFs with BleedBox, TrimBox, vector crop marks, and free Preflight checks — 100% locally."
+    />
+    <meta property="og:url" content="https://zahidesadcam.github.io/pressready-pdf/" />
+    <meta property="og:image" content="https://zahidesadcam.github.io/pressready-pdf/assets/cover-1920x1080.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "PressReady PDF — Compress & CMYK Print",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Figma Desktop, Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://www.figma.com/community/plugin/1708461383567863791",
+        "image": "https://zahidesadcam.github.io/pressready-pdf/assets/cover-1920x1080.png",
+        "description": "100% local Figma plugin to compress multi-page screen PDFs, export press-ready 300 DPI DeviceCMYK print PDFs with bleed and vector crop marks, and scan frames for print preflight errors."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can PressReady PDF export true CMYK PDFs directly from Figma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PressReady PDF converts your frames at 300 DPI or 150 DPI into true /DeviceCMYK Flate-compressed PDF streams, preserves pure black text on the K-only plate, enforces a 300% Total Ink Coverage cap, and writes real MediaBox, BleedBox, TrimBox, and Registration Black crop marks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my Figma designs uploaded to an external server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. PressReady PDF declares allowedDomains: [\"none\"] in manifest.json. All PDF compression, CMYK conversion, and preflight scanning happen 100% locally inside Figma on your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much smaller are compressed Figma PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Image-heavy slide decks and portfolios that export at 20-50 MB with Figma's native PDF exporter typically shrink by 75% to 93% (down to 1-3 MB) using 1.5x scale and 80% JPEG compression."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./">
+          <img class="brand-icon" src="./assets/icon-128x128.png" alt="PressReady PDF icon" width="30" height="30" />
+          <span>PressReady PDF</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#compare">Compare</a>
+          <a href="#guides">Guides</a>
+          <a href="#faq">FAQ</a>
+          <a href="./privacy.html">Privacy</a>
+        </nav>
+        <a
+          class="btn btn-primary"
+          href="https://www.figma.com/community/plugin/1708461383567863791"
+          target="_blank"
+          rel="noopener"
+        >
+          Install Free in Figma →
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-center">
+            <div class="pill">100% Local Figma Plugin · Zero Uploads · Free Beta</div>
+            <h1>
+              Compress Figma PDFs &amp; Export
+              <span class="accent-text">300 DPI CMYK Print</span>
+            </h1>
+            <p class="lead">
+              Stop paying $12–$20/month for single-purpose Figma export subscriptions. Shrink multi-page pitch decks, run instant Print Preflight checks, and export real <strong>/DeviceCMYK</strong> PDFs with bleed &amp; vector crop marks — 100% locally inside Figma.
+            </p>
+            <div class="cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://www.figma.com/community/plugin/1708461383567863791"
+                target="_blank"
+                rel="noopener"
+              >
+                Run Free on Figma Community →
+              </a>
+              <a class="btn btn-secondary btn-lg" href="./guides/export-cmyk-pdf-from-figma.html">
+                Read CMYK Print Guide
+              </a>
+            </div>
+            <p class="sub-note">Works with Figma Desktop &amp; Web · Zero network requests (<code>allowedDomains: ["none"]</code>)</p>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="./assets/cover-1920x1080.png"
+              alt="PressReady PDF Figma plugin cover showing 300 DPI CMYK print mockup, crop marks, and 24 MB to 1.8 MB compression"
+              width="1920"
+              height="1080"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Core Modules -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Three Essential Export Tools in One Lightweight Plugin</h2>
+            <p>Built for UI/UX designers, brand studios, and freelancers shipping client decks and print-ready files from Figma.</p>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 36px;">
+            <article class="card">
+              <h3>1. Print Preflight Scanner</h3>
+              <p>Catch costly print errors in under 100 ms before sending files to the printer.</p>
+              <ul>
+                <li>Flags images below 300 DPI at physical mm dimensions</li>
+                <li>Warns on text inside safe margins near the trim line</li>
+                <li>Catches tiny text (&lt;6 pt) &amp; hairline strokes (&lt;0.25 pt)</li>
+                <li>1-click jump to the exact layer + A4/A5/Letter/Card templates</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>2. Compressed Multi-Page PDF</h3>
+              <p>Turn 30 MB Figma decks into crisp, email-ready 2 MB client PDFs locally.</p>
+              <ul>
+                <li>Merge &amp; reorder frames without leaving Figma</li>
+                <li>1x, 1.5x &amp; 2x Retina scale + JPEG quality slider</li>
+                <li>Live before/after MB file size savings banner</li>
+                <li>Custom PDF Title &amp; Author metadata</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>3. True /DeviceCMYK Print PDF</h3>
+              <p>Real press-ready output without jumping to Adobe Illustrator or InDesign.</p>
+              <ul>
+                <li>Native <code>/DeviceCMYK</code> Flate-compressed streams at 300 DPI</li>
+                <li>K-only pure black text preservation &amp; ≤300% ink cap</li>
+                <li>Exact PDF <code>MediaBox</code>, <code>BleedBox</code> &amp; <code>TrimBox</code></li>
+                <li>Vector Registration Black corner crop marks &amp; slug line</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="showcase-stack">
+            <figure class="showcase-item">
+              <img
+                src="./assets/carousel-1-preflight.png"
+                alt="PressReady PDF Print Preflight Scanner flagging low DPI image and trim edge text in Figma"
+                loading="lazy"
+                width="1920"
+                height="1080"
+              />
+              <figcaption><strong>Print Preflight Scanner:</strong> Instant audit for DPI, safe margins, and hairlines with 1-click millimeter templates.</figcaption>
+            </figure>
+            <figure class="showcase-item">
+              <img
+                src="./assets/carousel-2-compress.png"
+                alt="PressReady PDF Compressed Multi-Page Screen PDF showing 24.6 MB reduced to 1.84 MB"
+                loading="lazy"
+                width="1920"
+                height="1080"
+              />
+              <figcaption><strong>Compressed Screen PDF:</strong> Reorder pages, dial in scale &amp; JPEG quality, and verify exact MB savings immediately.</figcaption>
+            </figure>
+            <figure class="showcase-item">
+              <img
+                src="./assets/carousel-3-cmyk-print.png"
+                alt="PressReady PDF CMYK Print tab showing 300 DPI, 3mm bleed, and vector crop marks"
+                loading="lazy"
+                width="1920"
+                height="1080"
+              />
+              <figcaption><strong>Print-Ready CMYK Export:</strong> 300 DPI DeviceCMYK PDFs with BleedBox, TrimBox, and vector Registration Black crop marks.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section id="compare" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>How PressReady PDF Compares</h2>
+            <p>Why designers use PressReady PDF instead of juggling multiple $12–$20/mo export plugins.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="col-ours">PressReady PDF</th>
+                  <th>Native Figma PDF</th>
+                  <th>TinyImage</th>
+                  <th>Print for Figma</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Compressed multi-page screen PDF</td>
+                  <td class="col-ours yes">✓ Yes (Local)</td>
+                  <td class="no">✗ Bloated sizes</td>
+                  <td class="yes">✓ Yes</td>
+                  <td class="no">Limited</td>
+                </tr>
+                <tr>
+                  <td>True 300 DPI /DeviceCMYK Print PDF</td>
+                  <td class="col-ours yes">✓ Yes</td>
+                  <td class="no">✗ RGB only</td>
+                  <td class="yes">✓ Yes</td>
+                  <td class="yes">✓ Yes</td>
+                </tr>
+                <tr>
+                  <td>BleedBox, TrimBox &amp; Vector Crop Marks</td>
+                  <td class="col-ours yes">✓ Yes</td>
+                  <td class="no">✗ No</td>
+                  <td class="no">✗ No</td>
+                  <td class="yes">✓ Yes</td>
+                </tr>
+                <tr>
+                  <td>Instant Print Preflight Scanner (DPI + Safe Margin)</td>
+                  <td class="col-ours yes">✓ Free Unlimited</td>
+                  <td class="no">✗ No</td>
+                  <td class="no">✗ No</td>
+                  <td class="yes">Basic DPI</td>
+                </tr>
+                <tr>
+                  <td>100% Local Processing (Zero Server Uploads)</td>
+                  <td class="col-ours yes">✓ Verified (<code>none</code>)</td>
+                  <td class="yes">✓ Yes</td>
+                  <td class="yes">✓ Yes</td>
+                  <td class="no">External API</td>
+                </tr>
+                <tr>
+                  <td>Pricing</td>
+                  <td class="col-ours yes">Free Beta ($0)</td>
+                  <td>Included</td>
+                  <td>$17–$20 / mo</td>
+                  <td>$12 / mo (3 free total)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEO Guides -->
+      <section id="guides" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Free Figma PDF &amp; Print Guides</h2>
+            <p>Practical step-by-step workflows for exporting smaller decks and commercial print files from Figma.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card guide-card">
+              <div>
+                <div class="guide-tag">CMYK Print Guide</div>
+                <h3>How to Export a 300 DPI CMYK PDF with Bleed &amp; Crop Marks from Figma</h3>
+                <p>Complete guide to setting up millimeter frames, 3mm bleed, K-only pure black text, and TrimBox/BleedBox without Illustrator.</p>
+              </div>
+              <a href="./guides/export-cmyk-pdf-from-figma.html">Read full guide →</a>
+            </article>
+            <article class="card guide-card">
+              <div>
+                <div class="guide-tag">Compression Guide</div>
+                <h3>Why Figma PDFs Are Huge (and How to Compress Them Free)</h3>
+                <p>Understand why native Figma exports hit 40+ MB and how to shrink multi-page pitch decks by up to 90% locally.</p>
+              </div>
+              <a href="./guides/compress-figma-pdf-free.html">Read full guide →</a>
+            </article>
+            <article class="card guide-card">
+              <div>
+                <div class="guide-tag">Preflight Checklist</div>
+                <h3>Figma Print Preflight Checklist: DPI, Safe Margins &amp; Hairlines</h3>
+                <p>Check these 5 details before sending any brochure, flyer, or business card from Figma to an offset or digital print shop.</p>
+              </div>
+              <a href="./guides/figma-print-preflight-checklist.html">Read full guide →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+          </div>
+
+          <section class="accordion" aria-labelledby="faq-heading">
+            <details open>
+              <summary>Does PressReady PDF upload my Figma designs to a server?</summary>
+              <div class="faq-body">
+                No. PressReady PDF sets <code>"allowedDomains": ["none"]</code> in its Figma manifest, meaning Figma's sandbox completely blocks external network calls. Every pixel, JPEG compression pass, CMYK separation, and PDF byte is generated locally on your computer.
+              </div>
+            </details>
+            <details>
+              <summary>Are the CMYK PDFs genuinely in /DeviceCMYK color space?</summary>
+              <div class="faq-body">
+                Yes. Unlike converters that simply rename RGB files, PressReady PDF builds native <code>/ColorSpace /DeviceCMYK</code> Flate-compressed PDF Image XObjects, keeps neutral black text on the K-only plate to avoid 4-plate registration blur, caps Total Ink Coverage at 300%, and writes real <code>TrimBox</code>, <code>BleedBox</code>, and vector Registration Black (<code>1 1 1 1 K</code>) crop marks.
+              </div>
+            </details>
+            <details>
+              <summary>Why is Figma's built-in PDF export so large?</summary>
+              <div class="faq-body">
+                Figma embeds full-resolution uncompressed bitmaps and expands complex shadows/vectors into heavy PDF streams. Exporting frames through PressReady PDF's Compress PDF tab lets you choose 1x/1.5x/2x scale and JPEG quality (50%–95%) to shrink decks by 75%–93%.
+              </div>
+            </details>
+            <details>
+              <summary>Is PressReady PDF free to use?</summary>
+              <div class="faq-body">
+                Yes — PressReady PDF v1.0 is currently in Free Beta with unlimited Print Preflight scans, compressed screen PDFs, and 300 DPI CMYK print exports while we collect feedback from designers.
+              </div>
+            </details>
+          </section>
+
+          <div class="cta-banner">
+            <h2>Ready to Export Cleaner PDFs from Figma?</h2>
+            <p>Install PressReady PDF free from Figma Community — takes 5 seconds and runs 100% locally.</p>
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://www.figma.com/community/plugin/1708461383567863791"
+              target="_blank"
+              rel="noopener"
+            >
+              Open in Figma Community →
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 PressReady PDF · 100% Local Figma Plugin</div>
+        <div class="footer-links">
+          <a href="https://www.figma.com/community/plugin/1708461383567863791" target="_blank" rel="noopener">Figma Community</a>
+          <a href="./guides/export-cmyk-pdf-from-figma.html">CMYK Guide</a>
+          <a href="./guides/compress-figma-pdf-free.html">Compress Guide</a>
+          <a href="./guides/figma-print-preflight-checklist.html">Preflight Checklist</a>
+          <a href="./privacy.html">Privacy &amp; Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

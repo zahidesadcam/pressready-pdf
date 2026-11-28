@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>PressReady PDF — Compress &amp; CMYK Print</title>
+    <style>
+/*__INLINE_CSS__*/
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">PressReady PDF</span>
+          <span class="badge-local" title="All PDF &amp; CMYK processing runs locally in Figma">100% Local</span>
+        </div>
+        <button type="button" id="btn-pro-badge" class="quota-pill" title="View plan &amp; license">
+          Loading…
+        </button>
+      </header>
+
+      <!-- Accessible Tabs -->
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="PressReady PDF modes">
+        <button
+          type="button"
+          role="tab"
+          id="tab-preflight"
+          class="tab-btn"
+          data-tab="preflight"
+          aria-selected="true"
+          focusgroupstart
+        >
+          Preflight
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-compress"
+          class="tab-btn"
+          data-tab="compress"
+          aria-selected="false"
+        >
+          Compress PDF
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-print"
+          class="tab-btn"
+          data-tab="print"
+          aria-selected="false"
+        >
+          CMYK Print
+        </button>
+      </div>
+
+      <!-- Toast / Status Banner -->
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Progress Bar -->
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div class="progress-row">
+          <span id="progress-label" class="progress-label">Processing…</span>
+          <span id="progress-pct" class="progress-pct">0%</span>
+        </div>
+        <progress id="progress-bar" max="100" value="0">0%</progress>
+      </div>
+
+      <!-- Main Scroll Area -->
+      <main class="main-scroll">
+        <!-- TAB 1: PREFLIGHT -->
+        <section role="tabpanel" id="panel-preflight" aria-labelledby="tab-preflight" tabindex="0">
+          <div class="panel-body">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Print Preflight Scanner</h2>
+                  <p class="card-sub">Free unlimited scan for low DPI, trim-edge text &amp; hairlines.</p>
+                </div>
+                <button type="button" id="btn-scan" class="btn btn-primary btn-sm">Scan Now</button>
+              </div>
+
+              <div class="grid-3">
+                <label class="field">
+                  <span>Bleed (mm)</span>
+                  <select id="pf-bleed">
+                    <option value="0">0 mm</option>
+                    <option value="3" selected>3 mm</option>
+                    <option value="3.175">0.125 in</option>
+                    <option value="5">5 mm</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Safe Margin</span>
+                  <select id="pf-safe">
+                    <option value="3" selected>3 mm</option>
+                    <option value="5">5 mm</option>
+                    <option value="8">8 mm</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Min DPI</span>
+                  <select id="pf-dpi">
+                    <option value="150">150 DPI</option>
+                    <option value="300" selected>300 DPI</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div id="pf-summary" class="pf-summary" hidden></div>
+            <div id="pf-issues" class="issue-list">
+              <div class="empty-state">
+                Select frames on canvas (or leave unselected to scan the whole page), then click <strong>Scan Now</strong>.
+              </div>
+            </div>
+
+            <!-- Quick Print Frame Templates -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Quick Print Frame Templates</h2>
+                  <p class="card-sub">Creates exact millimeter frame + bleed trim guides.</p>
+                </div>
+              </div>
+              <div class="preset-row">
+                <select id="preset-select" aria-label="Print size preset">
+                  <option value="a4">A4 (210 × 297 mm)</option>
+                  <option value="a5">A5 (148 × 210 mm)</option>
+                  <option value="letter">US Letter (215.9 × 279.4 mm)</option>
+                  <option value="biz-eu">Business Card EU (85 × 55 mm)</option>
+                  <option value="biz-us">Business Card US (88.9 × 50.8 mm)</option>
+                  <option value="a3">Poster A3 (297 × 420 mm)</option>
+                </select>
+                <button type="button" id="btn-create-frame" class="btn btn-secondary btn-sm">
+                  + Create Frame
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: COMPRESS SCREEN PDF -->
+        <section role="tabpanel" id="panel-compress" aria-labelledby="tab-compress" hidden>
+          <div class="panel-body">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Pages to Merge (<span id="screen-count">0</span>)</h2>
+                  <p class="card-sub">Select frames on canvas or reorder pages below.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" data-refresh-frames>Refresh</button>
+              </div>
+              <div id="screen-frame-list" class="frame-list"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Compression Settings</h2>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Render Scale</span>
+                  <select id="screen-scale">
+                    <option value="1">1x (Smallest file)</option>
+                    <option value="1.5" selected>1.5x (Balanced)</option>
+                    <option value="2">2x (Retina sharp)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>JPEG Quality: <strong id="screen-quality-val">80%</strong></span>
+                  <input type="range" id="screen-quality" min="50" max="95" step="5" value="80" />
+                </label>
+              </div>
+              <div class="grid-2 mt-8">
+                <label class="field">
+                  <span>PDF Title (optional)</span>
+                  <input type="text" id="screen-title" placeholder="Pitch Deck 2026" maxlength="100" />
+                </label>
+                <label class="field">
+                  <span>Author (optional)</span>
+                  <input type="text" id="screen-author" placeholder="Studio Name" maxlength="80" />
+                </label>
+              </div>
+            </div>
+
+            <div id="screen-savings" class="savings-card" hidden></div>
+
+            <button type="button" id="btn-export-screen" class="btn btn-primary btn-full">
+              Export Compressed PDF
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: CMYK PRINT PDF -->
+        <section role="tabpanel" id="panel-print" aria-labelledby="tab-print" hidden>
+          <div class="panel-body">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Print Frames (<span id="print-count">0</span>)</h2>
+                  <p class="card-sub">Exports true /DeviceCMYK PDF with TrimBox &amp; BleedBox.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" data-refresh-frames>Refresh</button>
+              </div>
+              <div id="print-frame-list" class="frame-list"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Press &amp; Color Specs</h2>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Resolution</span>
+                  <select id="print-dpi">
+                    <option value="300" selected>300 DPI (Offset Print)</option>
+                    <option value="150">150 DPI (Large Poster / Fast)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Bleed Box</span>
+                  <select id="print-bleed">
+                    <option value="0">No Bleed (0 mm)</option>
+                    <option value="3" selected>3 mm (EU Standard)</option>
+                    <option value="3.175">0.125 in (US Standard)</option>
+                    <option value="5">5 mm (Heavy Stock)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="checks mt-10">
+                <label class="check-row" for="print-crops">
+                  <input type="checkbox" id="print-crops" checked />
+                  <span>Draw vector crop marks (Registration Black)</span>
+                </label>
+                <label class="check-row" for="print-slug">
+                  <input type="checkbox" id="print-slug" checked />
+                  <span>Include trim/bleed/CMYK slug info line</span>
+                </label>
+                <label class="check-row" for="print-pure-black">
+                  <input type="checkbox" id="print-pure-black" checked />
+                  <span>Keep pure black text K-only (sharp print, 300% ink cap)</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="print-result-card" class="savings-card" hidden></div>
+
+            <button type="button" id="btn-export-print" class="btn btn-primary btn-full">
+              Export Print-Ready CMYK PDF
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- About / Local Privacy Dialog -->
+      <dialog id="pro-dialog" class="dialog">
+        <div class="dialog-inner">
+          <div class="dialog-head">
+            <h3>PressReady PDF v1.0</h3>
+            <button type="button" id="btn-close-dialog" class="btn-icon" aria-label="Close">✕</button>
+          </div>
+          <p class="dialog-desc" id="dialog-quota-text">
+            Free Beta: Unlimited Print Preflight scans, Compressed multi-page Screen PDFs, and 300 DPI DeviceCMYK Print PDFs with BleedBox, TrimBox, and vector Crop Marks.
+          </p>
+
+          <div class="plan-cards">
+            <div class="plan-card plan-highlight">
+              <div class="plan-name">Privacy</div>
+              <div class="plan-price">100% Local</div>
+              <div class="plan-note">Zero uploads, zero tracking</div>
+            </div>
+            <div class="plan-card">
+              <div class="plan-name">Print Spec</div>
+              <div class="plan-price">DeviceCMYK</div>
+              <div class="plan-note">300 DPI · K-only black · ≤300% ink</div>
+            </div>
+          </div>
+
+          <p class="dialog-desc">
+            Tip: Use <strong>Preflight → + Create Frame</strong> to start with exact millimeter dimensions and trim guides for A4, A5, Letter, Business Cards, or A3 posters.
+          </p>
+        </div>
+      </dialog>
+    </div>
+
+    <script>
+/*__INLINE_JS__*/
+    </script>
+  </body>
+</html>
